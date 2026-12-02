@@ -1,5 +1,52 @@
 {% extends 'base.html' %}
+
+{% block title %}Admin Dashboard | Online Tuition Master{% endblock %}
+
 {% block content %}
-<h2>Admin Dashboard</h2>
-<p>Welcome, {{ user.username }}. (Module 2 - Dhananja will build user/lesson controls here).</p>
+<div class="container">
+    <!-- Dashboard Header -->
+    <div class="dashboard-header">
+        <div class="dashboard-title-group">
+            <span class="role-badge">ADMIN CONTROL PANEL</span>
+            <h1>Admin Dashboard</h1>
+            <p class="dashboard-subtitle">Welcome back, <strong>{{ user.username }}</strong>. Manage platform users, verify teachers, and moderate demo lessons.</p>
+        </div>
+    </div>
+
+    <!-- Platform Statistics Grid -->
+    <div class="stat-grid">
+        <div class="card stat-card">
+            <span class="stat-label">Total Teachers</span>
+            <div class="stat-value">{{ total_teachers|default:"0" }}</div>
+            <span class="stat-meta">Registered educators</span>
+        </div>
+        <div class="card stat-card">
+            <span class="stat-label">Total Students</span>
+            <div class="stat-value">{{ total_students|default:"0" }}</div>
+            <span class="stat-meta">Active learners</span>
+        </div>
+        <div class="card stat-card">
+            <span class="stat-label">Pending Verifications</span>
+            <div class="stat-value">{{ pending_teachers|default:"0" }}</div>
+            <span class="stat-meta">Awaiting approval</span>
+        </div>
+        <div class="card stat-card">
+            <span class="stat-label">Uploaded Lessons</span>
+            <div class="stat-value">{{ total_lessons|default:"0" }}</div>
+            <span class="stat-meta">Demo video catalog</span>
+        </div>
+    </div>
+
+    <!-- Module 2 Integration Zone (Dhananja) -->
+    <div class="dashboard-section card">
+        <div class="section-title-bar">
+            <h3>User Management & Teacher Verification</h3>
+            <span class="badge badge-pending">Module 2</span>
+        </div>
+        <div class="placeholder-notice">
+            <p><strong>Status:</strong> Ready for Module 2 backend integration (Dhananja — user activation toggles, teacher verification, and lesson moderation tables).</p>
+        </div>
+        <!-- MODULE 2: Dhananja will render TeacherProfile (is_verified), User (is_active), and LessonVideo (is_approved) tables inside .table-responsive / .data-table here -->
+    </div>
+</div>
 {% endblock %}

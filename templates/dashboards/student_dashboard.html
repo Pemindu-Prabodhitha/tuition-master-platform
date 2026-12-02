@@ -1,5 +1,46 @@
 {% extends 'base.html' %}
+
+{% block title %}Student Dashboard | Online Tuition Master{% endblock %}
+
 {% block content %}
-<h2>Student Dashboard</h2>
-<p>Welcome, {{ user.username }}. (Module 4 - Thilina will build lesson catalog & search here).</p>
+<div class="container">
+    <!-- Dashboard Header -->
+    <div class="dashboard-header">
+        <div class="dashboard-title-group">
+            <span class="role-badge">STUDENT LEARNING HUB</span>
+            <h1>Explore Demo Lessons</h1>
+            <p class="dashboard-subtitle">Welcome, <strong>{{ user.username }}</strong>. Search verified teachers by subject, topic, or name and preview demo lessons.</p>
+        </div>
+    </div>
+
+    <!-- Search & Filter Bar -->
+    <div class="card" style="margin-bottom: 2rem;">
+        <form method="get" class="search-bar-form">
+            <input 
+                type="text" 
+                name="q" 
+                value="{{ request.GET.q|default:'' }}" 
+                class="search-input" 
+                placeholder="Search by subject, lesson title, or teacher name..."
+            >
+            <button type="submit" class="btn btn-primary">Search Lessons</button>
+            {% if request.GET.q %}
+                <a href="{% url 'dashboard_redirect' %}" class="btn btn-outline">Clear</a>
+            {% endif %}
+        </form>
+    </div>
+
+    <!-- Demo Lesson Catalog Grid -->
+    <div class="section-title-bar">
+        <h3>Available Demo Lessons</h3>
+        <span class="badge badge-verified">Verified Teachers Only</span>
+    </div>
+
+    <!-- MODULE 4: Thilina will loop through approved LessonVideo objects inside .lesson-grid using .lesson-card, .video-wrapper, and .btn-whatsapp -->
+    <div class="card">
+        <div class="placeholder-notice">
+            <p><strong>Catalog Ready:</strong> Approved demo video cards (with HTML5 <code>&lt;video&gt;</code> / <code>&lt;iframe&gt;</code> players and direct WhatsApp contact buttons) will render here once Module 4 is merged.</p>
+        </div>
+    </div>
+</div>
 {% endblock %}

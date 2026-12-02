@@ -1,5 +1,67 @@
 {% extends 'base.html' %}
+
+{% block title %}Teacher Dashboard | Online Tuition Master{% endblock %}
+
 {% block content %}
-<h2>Teacher Dashboard</h2>
-<p>Welcome, {{ user.username }}. (Module 3 - Janaka will build profile & video upload here).</p>
+<div class="container">
+    <!-- Dashboard Header -->
+    <div class="dashboard-header">
+        <div class="dashboard-title-group">
+            <span class="role-badge">TEACHER PORTAL</span>
+            <h1>Teacher Dashboard</h1>
+            <p class="dashboard-subtitle">Welcome, <strong>{{ user.username }}</strong>. Manage your teaching profile and publish demo lessons.</p>
+        </div>
+        <div>
+            {% if user.teacher_profile.is_verified %}
+                <span class="badge badge-verified">✓ Verified Educator</span>
+            {% else %}
+                <span class="badge badge-pending">⏳ Verification Pending</span>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Teacher Profile & Lesson Upload Two-Column Layout -->
+    <div class="grid-2">
+        <!-- Profile Overview Card -->
+        <div class="card">
+            <div class="section-title-bar">
+                <h3>My Teaching Profile</h3>
+                <span class="badge badge-pending">Module 3</span>
+            </div>
+            <p class="dashboard-subtitle" style="margin-bottom: 1rem;">
+                Keep your qualifications, subject bio, and WhatsApp contact number updated so students can reach you.
+            </p>
+            <!-- MODULE 3: Janaka will insert TeacherProfile edit form (qualifications, bio, phone_number, whatsapp_number) using .styled-django-form here -->
+            <div class="placeholder-notice">
+                <p>Teacher profile details and edit form will appear here once Module 3 is integrated.</p>
+            </div>
+        </div>
+
+        <!-- Upload Demo Video Card -->
+        <div class="card">
+            <div class="section-title-bar">
+                <h3>Upload Demo Lesson</h3>
+                <span class="badge badge-pending">Module 3</span>
+            </div>
+            <p class="dashboard-subtitle" style="margin-bottom: 1rem;">
+                Upload a sample video file (MP4) or paste a video link categorized under your subject.
+            </p>
+            <!-- MODULE 3: Janaka will insert LessonVideo upload form with enctype="multipart/form-data" and {% csrf_token %} using .styled-django-form here -->
+            <div class="placeholder-notice">
+                <p>Demo lesson upload form (with <code>enctype="multipart/form-data"</code>) will appear here.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Uploaded Lessons Management Section -->
+    <div class="dashboard-section card">
+        <div class="section-title-bar">
+            <h3>My Uploaded Demo Lessons</h3>
+        </div>
+        <!-- MODULE 3: Janaka will render the teacher's LessonVideo list with Edit / Delete buttons here -->
+        <div class="placeholder-notice">
+            <p>Your published lessons list with Edit and Delete controls will be displayed here.</p>
+        </div>
+    </div>
+</div>
 {% endblock %}
