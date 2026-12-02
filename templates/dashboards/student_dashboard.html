@@ -1,5 +1,92 @@
 {% extends 'base.html' %}
+
 {% block content %}
-<h2>Student Dashboard</h2>
-<p>Welcome, {{ user.username }}. (Module 4 - Thilina will build lesson catalog & search here).</p>
+<div class="container">
+    <h2>Student Lesson Catalog</h2>
+
+    <form method="get" action="{% url 'student_dashboard' %}">
+        <input
+            type="text"
+            name="q"
+            value="{{ query }}"
+            placeholder="Search by topic, subject, or teacher first name..."
+        >
+
+        <select name="subject">
+            <option value="">All Subjects</option>
+            {% for subj in subjects %}
+                <option value="{{ subj.id }}" {% if selected_subject == subj.id|stringformat:"s" %}selected{% endif %}>
+                    {{ subj.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Search</button>
+        {% if query or selected_subject %}
+            <a href="{% url 'student_dashboard' %}">Reset</a>
+        {% endif %}
+    </form>
+
+    <hr>
+
+    {% if lessons %}
+        {% for lesson in lessons %}
+            <div class="lesson-card" style="margin-bottom: 28px; padding-bottom: 16px; border-bottom: 1px solid #ccc;">
+                <h3>{{ lesson.title }}</h3>
+                <p><strong>Subject:</strong> {{ lesson.subject.name }}</p>
+                <p>
+                    <strong>Teacher:</strong>
+                    {{ lesson.teacher.user.get_full_name|default:lesson.teacher.user.username }}
+                    {% if lesson.teacher.qualifications %}
+                        ({{ lesson.teacher.qualifications }})
+                    {% endif %}
+                </p>
+
+                {% if lesson.description %}
+                    <p>{{ lesson.description }}</p>
+                {% endif %}
+
+                {% if lesson.video_file %}
+                    <div>
+                        <video controls width="560" preload="metadata">
+                            <source src="{{ lesson.video_file.url }}">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                {% elif lesson.embed_url %}
+                    <div>
+                        <iframe
+                            width="560"
+                            height="315"
+                            src="{{ lesson.embed_url }}"
+                            title="{{ lesson.title }}"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                {% else %}
+                    <p><em>No video available for this lesson.</em></p>
+                {% endif %}
+
+                <div style="margin-top: 10px;">
+                    {% if lesson.teacher.whatsapp_number %}
+                        <a href="https://wa.me/{{ lesson.teacher.whatsapp_number }}" target="_blank" rel="noopener noreferrer">
+                            Chat on WhatsApp
+                        </a>
+                    {% endif %}
+
+                    {% if lesson.teacher.phone_number %}
+                        {% if lesson.teacher.whatsapp_number %} | {% endif %}
+                        <a href="tel:{{ lesson.teacher.phone_number }}">
+                            Call ({{ lesson.teacher.phone_number }})
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No approved lessons from verified teachers match your search.</p>
+    {% endif %}
+</div>
 {% endblock %}

@@ -134,3 +134,9 @@ MEDIA_ROOT = BASE_DIR / 'media'
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'dashboard_redirect'
 LOGOUT_REDIRECT_URL = 'home'
+
+from django.conf import settings
+from django.conf.urls.static import static
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
