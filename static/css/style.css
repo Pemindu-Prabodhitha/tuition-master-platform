@@ -473,3 +473,236 @@ a {
         grid-template-columns: 1fr;
     }
 }
+
+/* ================= HERO & HOME SECTIONS ================= */
+.hero-section {
+    background: linear-gradient(135deg, #eff6ff 0%, #ffffff 60%, #f1f5f9 100%);
+    border-bottom: 1px solid var(--border-color);
+    padding: 4.5rem 0 4rem;
+    text-align: center;
+}
+
+.hero-container {
+    max-width: 800px;
+}
+
+.hero-badge {
+    display: inline-block;
+    background-color: var(--primary-light);
+    color: var(--primary);
+    border: 1px solid #bfdbfe;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    margin-bottom: 1.25rem;
+}
+
+.hero-title {
+    font-size: 2.65rem;
+    line-height: 1.2;
+    font-weight: 800;
+    margin-bottom: 1.15rem;
+    letter-spacing: -0.02em;
+}
+
+.hero-subtitle {
+    font-size: 1.12rem;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    max-width: 650px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.section-block {
+    margin-top: 3.5rem;
+}
+
+.section-header {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 2.25rem;
+}
+
+.section-header h2 {
+    font-size: 1.85rem;
+    margin-bottom: 0.5rem;
+}
+
+.section-header p {
+    color: var(--text-muted);
+}
+
+.feature-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.feature-icon {
+    font-size: 2rem;
+    margin-bottom: 0.85rem;
+}
+
+.feature-card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+}
+
+.feature-card p {
+    color: var(--text-muted);
+    font-size: 0.94rem;
+}
+
+.steps-banner {
+    background-color: #ffffff;
+    padding: 2.5rem 2rem;
+}
+
+.step-item {
+    padding: 0.5rem;
+}
+
+.step-number {
+    display: inline-block;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: var(--primary);
+    background-color: var(--primary-light);
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--radius-sm);
+    margin-bottom: 0.75rem;
+}
+
+.step-item h4 {
+    font-size: 1.08rem;
+    margin-bottom: 0.4rem;
+}
+
+.step-item p {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+}
+
+/* ================= DJANGO {{ form.as_p }} & AUTH STYLING ================= */
+.form-card-wide {
+    max-width: 540px;
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 1.75rem;
+}
+
+.form-header h2 {
+    font-size: 1.65rem;
+    margin-bottom: 0.35rem;
+}
+
+.form-header p {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+}
+
+.role-info-box {
+    background-color: var(--primary-light);
+    border: 1px solid #bfdbfe;
+    color: var(--primary-dark);
+    font-size: 0.85rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    margin-bottom: 1.4rem;
+    line-height: 1.5;
+}
+
+.styled-django-form p {
+    margin-bottom: 1.15rem;
+}
+
+.styled-django-form label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.4rem;
+    color: var(--secondary);
+}
+
+.styled-django-form input,
+.styled-django-form select,
+.styled-django-form textarea {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text-main);
+    background-color: #ffffff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.styled-django-form input:focus,
+.styled-django-form select:focus,
+.styled-django-form textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.styled-django-form input:invalid:not(:placeholder-shown) {
+    border-color: #fca5a5;
+}
+
+/* Django Password Validation Help Lists */
+.styled-django-form ul:not(.errorlist) {
+    margin: 0.4rem 0 1rem 1.15rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+}
+
+.styled-django-form ul:not(.errorlist) li {
+    margin-bottom: 0.2rem;
+}
+
+.btn-block {
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
+.form-footer {
+    text-align: center;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.text-link {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.text-link:hover {
+    text-decoration: underline;
+}
+
+/* ================= RESPONSIVE OVERRIDES ================= */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+}

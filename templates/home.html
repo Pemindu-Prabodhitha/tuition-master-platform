@@ -1,5 +1,77 @@
 {% extends 'base.html' %}
+
+{% block title %}Home | Online Tuition Master{% endblock %}
+
 {% block content %}
-<h1>Online Tuition Master & Lesson Management Platform</h1>
-<p>Connect with qualified tuition teachers and preview demo lessons.</p>
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container hero-container">
+        <div class="hero-badge">Sri Lanka's Demo Lesson & Tuition Hub</div>
+        <h1 class="hero-title">Find the Right Tuition Master Before You Enroll</h1>
+        <p class="hero-subtitle">
+            Browse verified teachers, watch real demo lessons across core subjects, and connect directly via WhatsApp—all in one structured platform.
+        </p>
+        <div class="hero-actions">
+            {% if user.is_authenticated %}
+                <a href="{% url 'dashboard_redirect' %}" class="btn btn-primary btn-lg">Go to My Dashboard</a>
+            {% else %}
+                <a href="{% url 'register' %}" class="btn btn-primary btn-lg">Get Started Free</a>
+                <a href="{% url 'login' %}" class="btn btn-outline btn-lg">Sign In</a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Key Features Section -->
+<section class="container section-block">
+    <div class="section-header">
+        <h2>Why Students & Teachers Choose TuitionMaster</h2>
+        <p>Built to simplify lesson discovery, teacher verification, and direct student-teacher communication.</p>
+    </div>
+
+    <div class="grid-3">
+        <div class="card feature-card">
+            <div class="feature-icon">🎥</div>
+            <h3>Preview Real Demo Lessons</h3>
+            <p>Watch sample video lessons uploaded by qualified educators before deciding on your tuition classes.</p>
+        </div>
+        <div class="card feature-card">
+            <div class="feature-icon">✅</div>
+            <h3>Admin-Verified Educators</h3>
+            <p>Every teacher profile and qualification is reviewed and approved by platform administrators for quality assurance.</p>
+        </div>
+        <div class="card feature-card">
+            <div class="feature-icon">💬</div>
+            <h3>Direct WhatsApp Contact</h3>
+            <p>Found a teaching style you like? Reach out directly to the teacher via WhatsApp with a single click.</p>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="container section-block">
+    <div class="card steps-banner">
+        <div class="section-header">
+            <h2>How It Works</h2>
+            <p>Three simple steps to start learning or teaching on the platform.</p>
+        </div>
+        <div class="grid-3">
+            <div class="step-item">
+                <span class="step-number">01</span>
+                <h4>Create Your Account</h4>
+                <p>Register as a Student to explore lessons or as a Teacher to showcase your teaching profile.</p>
+            </div>
+            <div class="step-item">
+                <span class="step-number">02</span>
+                <h4>Explore or Upload Lessons</h4>
+                <p>Teachers upload demo videos by subject; students filter lessons by subject, topic, or teacher.</p>
+            </div>
+            <div class="step-item">
+                <span class="step-number">03</span>
+                <h4>Connect & Learn</h4>
+                <p>Watch embedded video previews and message teachers directly to join their classes.</p>
+            </div>
+        </div>
+    </div>
+</section>
 {% endblock %}

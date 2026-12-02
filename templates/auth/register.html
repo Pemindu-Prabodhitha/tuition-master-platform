@@ -1,9 +1,38 @@
 {% extends 'base.html' %}
+
+{% block title %}Register | Online Tuition Master{% endblock %}
+
 {% block content %}
-<h2>Register</h2>
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Create Account</button>
-</form>
+<div class="container">
+    <div class="form-card form-card-wide">
+        <div class="form-header">
+            <h2>Create Your Account</h2>
+            <p>Join Online Tuition Master as a Student or a Verified Teacher.</p>
+        </div>
+
+        <div class="role-info-box">
+            <strong>Account Roles:</strong> Students get instant access to browse demo lessons. Teacher accounts are reviewed and verified by an Admin before publishing lessons.
+        </div>
+
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+                <div>
+                    {% for error in form.non_field_errors %}
+                        <div>{{ error }}</div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+
+        <form method="post" class="styled-django-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+        </form>
+
+        <div class="form-footer">
+            <p>Already have an account? <a href="{% url 'login' %}" class="text-link">Sign in here</a></p>
+        </div>
+    </div>
+</div>
 {% endblock %}
