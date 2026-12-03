@@ -1,0 +1,113 @@
+<style>
+    .admin-subnav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid #e2e8f0;
+    }
+    .admin-subnav a {
+        padding: 0.5rem 0.95rem;
+        border-radius: 6px;
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        color: #1e293b;
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+    .admin-subnav a:hover {
+        border-color: #2563eb;
+        color: #2563eb;
+    }
+    .admin-subnav a.active {
+        background: #2563eb;
+        border-color: #2563eb;
+        color: #ffffff;
+    }
+    .admin-filters {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+    }
+    .admin-filter-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+    }
+    .admin-filter-pills a {
+        padding: 0.4rem 0.85rem;
+        border-radius: 6px;
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        color: #334155;
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: 500;
+    }
+    .admin-filter-pills a.active-filter {
+        background: #0f172a;
+        border-color: #0f172a;
+        color: #ffffff;
+    }
+    .admin-search-form {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+    .admin-search-form input {
+        padding: 0.45rem 0.75rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        min-width: 220px;
+    }
+    .admin-charts-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.4fr;
+        gap: 1.5rem;
+        margin-top: 1rem;
+    }
+    .admin-chart-container {
+        position: relative;
+        height: 260px;
+        width: 100%;
+    }
+    .badge-danger {
+        background-color: #fee2e2;
+        color: #991b1b;
+    }
+    .badge-info {
+        background-color: #eff6ff;
+        color: #1d4ed8;
+    }
+    .inline-form {
+        display: inline;
+    }
+    .btn-warning-outline {
+        background: transparent;
+        border: 1px solid #f59e0b;
+        color: #b45309;
+    }
+    .btn-warning-outline:hover {
+        background: #f59e0b;
+        color: #ffffff;
+    }
+    @media (max-width: 900px) {
+        .admin-charts-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<nav class="admin-subnav" aria-label="Admin panel navigation">
+    <a href="{% url 'admin_dashboard' %}" class="{% if request.resolver_match.url_name == 'admin_dashboard' %}active{% endif %}">Overview</a>
+    <a href="{% url 'manage_users' %}" class="{% if request.resolver_match.url_name in 'manage_users add_user edit_user' %}active{% endif %}">Manage Users</a>
+    <a href="{% url 'verify_teachers' %}" class="{% if request.resolver_match.url_name == 'verify_teachers' %}active{% endif %}">Verify Teachers</a>
+    <a href="{% url 'moderate_lessons' %}" class="{% if request.resolver_match.url_name == 'moderate_lessons' %}active{% endif %}">Moderate Lessons</a>
+    <a href="{% url 'manage_subjects' %}" class="{% if request.resolver_match.url_name == 'manage_subjects' %}active{% endif %}">Subjects</a>
+</nav>

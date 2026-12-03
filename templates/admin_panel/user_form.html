@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if mode == 'add' %}Add User{% else %}Edit User{% endif %} | Admin Panel{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="dashboard-header">
+        <div class="dashboard-title-group">
+            <span class="role-badge">ADMIN CONTROL PANEL</span>
+            <h1>{% if mode == 'add' %}Add New User{% else %}Edit User: {{ target_user.username }}{% endif %}</h1>
+            <p class="dashboard-subtitle">Configure student or teacher account details and activation status.</p>
+        </div>
+    </div>
+
+    {% include 'admin_panel/_nav.html' %}
+
+    <div class="form-card form-card-wide">
+        <form method="post" class="styled-django-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div style="display: flex; gap: 0.75rem; margin-top: 1rem;">
+                <button type="submit" class="btn btn-primary">
+                    {% if mode == 'add' %}Create User{% else %}Save Changes{% endif %}
+                </button>
+                <a href="{% url 'manage_users' %}" class="btn btn-outline">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
